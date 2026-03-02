@@ -51,6 +51,11 @@ main {
   flex: 1;
 }
 
+.logo {
+  max-height: 48px;
+  max-width: 48px;
+}
+
 /* Accessibility: Typography & Focus States */
 a {
   color: var(--link-color);
@@ -95,6 +100,18 @@ button,
   background: var(--nav-bg);
   position: relative;
   z-index: 50;
+}
+
+.nav-brand {
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.nav-brand img {
+  margin-right: 10px;
 }
 
 .nav-links {
@@ -213,6 +230,9 @@ button,
 .home-content h1 {
   font-size: 2.5rem;
   margin-bottom: 0.5rem;
+}
+.home-content .scramble-text {
+  font-family: var(--font-mono);
 }
 .home-content .subtitle {
   font-size: 1.5rem;
@@ -463,7 +483,7 @@ button,
 }
 
 /* Desktop Media Queries */
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .hamburger {
     display: none;
   }

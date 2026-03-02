@@ -1,6 +1,46 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+const phrases = [
+  { text: "father", color: "#00d1b2" },
+  { text: "husband", color: "#3273dc" },
+  { text: "UI/UX designer", color: "#ff3860" },
+  { text: "guy who loves HTML & CSS", color: "#ffdd57" },
+  { text: "JS/TS developer", color: "#48c774" },
+  { text: "frontend engineer", color: "#b86bff" },
+  { text: "math teacher", color: "#ff470f" },
+  { text: "creative coder", color: "#00d1b2" },
+];
 
 export default function Home({ toggleTheme }: { toggleTheme: () => void }) {
+  const [displayText, setDisplayText] = useState("");
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [typingSpeed, setTypingSpeed] = useState(150);
+
+  useEffect(() => {
+    const handleTyping = () => {
+      const currentPhrase = phrases[phraseIndex].text;
+
+      if (isDeleting) {
+        setDisplayText(currentPhrase.substring(0, displayText.length - 1));
+        setTypingSpeed(50);
+      } else {
+        setDisplayText(currentPhrase.substring(0, displayText.length + 1));
+        setTypingSpeed(100 + Math.random() * 100);
+      }
+
+      if (!isDeleting && displayText === currentPhrase) {
+        setTimeout(() => setIsDeleting(true), 2000);
+      } else if (isDeleting && displayText === "") {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }
+    };
+
+    const timer = setTimeout(handleTyping, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, phraseIndex, typingSpeed]);
   return (
     <div className="home-container">
       <div className="home-content">
@@ -12,13 +52,30 @@ export default function Home({ toggleTheme }: { toggleTheme: () => void }) {
           Toggle Light / Dark Mode
         </button>
 
-        <h1>Levi Fletcher</h1>
+        {/* <main className="main"> */}
+        <div className="hero-entrance">
+          <h1 className="hero-title">Hello!</h1>
+          <h2>
+            My name is Levi Fletcher.
+            <br />
+            I'm a{" "}
+            <span
+              className="scramble-text"
+              style={{ color: phrases[phraseIndex].color }}
+            >
+              {displayText}
+            </span>
+            <span className="cursor">|</span>
+          </h2>
+        </div>
+
+        {/* <h1>Levi Fletcher</h1>
         <p className="subtitle">Love of people. Love of learning.</p>
         <p className="lorem">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam id
           arcu sed lacus vestibulum varius. Donec euismod, nisl sit amet aliquam
           aliquet, est elit laoreet nisi, ut commodo purus nunc ac turpis.
-        </p>
+        </p> */}
 
         <div className="home-buttons">
           <Link to="/projects" className="btn btn-primary">

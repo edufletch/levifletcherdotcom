@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_3" data-name="Layer 3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #db7733;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        stroke: #231f20;
+        stroke-miterlimit: 10;
+        stroke-width: 7px;
+      }
+
+      .cls-3 {
+        fill: #e0a93f;
+      }
+
+      .cls-4 {
+        fill: #374a58;
+      }
+    </style>
+  </defs>
+  <circle class="cls-2" cx="256" cy="256" r="248"/>
+  <g>
+    <polygon class="cls-4" points="87.58 87.58 154.95 87.58 154.95 357.05 256 357.05 256 87.58 424.42 87.58 424.42 154.95 323.37 154.95 323.37 222.32 404.21 222.32 404.21 289.68 323.37 289.68 323.37 424.42 87.58 424.42 87.58 87.58"/>
+    <polygon class="cls-1" points="154.95 256 154.95 357.05 87.58 289.68 87.58 188.63 154.95 256"/>
+    <polyline class="cls-3" points="256 357.05 256 424.42 323.37 424.42"/>
+    <polygon class="cls-1" points="323.37 323.37 256 256 256 121.26 323.37 188.63 323.37 323.37"/>
+    <path class="cls-3" d="M154.95,154.95v-67.37h-67.37"/>
+  </g>
+</svg>

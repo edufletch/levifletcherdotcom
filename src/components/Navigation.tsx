@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import logo from "/LF.svg";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,17 +10,9 @@ export default function Navigation() {
   return (
     <header>
       <nav className="main-nav" aria-label="Main Navigation">
-        <NavLink
-          to="/"
-          className="nav-brand"
-          style={{
-            fontWeight: "bold",
-            fontSize: "1.25rem",
-            textDecoration: "none",
-            color: "var(--text-color)",
-          }}
-        >
-          Levi.
+        <NavLink to="/" className="nav-brand">
+          <img className="logo" src={logo} alt="Levi Fletcher Logo" />
+          <span>Love of people. Love of learning.</span>
         </NavLink>
 
         <button

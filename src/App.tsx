@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Experience from "./pages/Experience";
 import Guestbook from "./pages/Guestbook";
-import AboutPage from "./pages/AboutPage";
+import About from "./pages/About";
 import ErrorPage from "./pages/ErrorPage";
 
 export default function App() {
@@ -44,7 +44,7 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/guestbook" element={<Guestbook />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/about" element={<About />} />
           <Route path="*" element={<ErrorPage />} />
         </Routes>
       </main>

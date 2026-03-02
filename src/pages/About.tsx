@@ -1,14 +1,14 @@
 // import { useState, useEffect } from "react";
 
-const AboutPage = () => (
+const About = () => (
   <div>
     <h1>About</h1>
   </div>
 );
 
-export default AboutPage;
+export default About;
 
-// const AboutPage = ({ title = "About", description = "Default" }: AboutPageProps) => (
+// const About = ({ title = "About", description = "Default" }: AboutProps) => (
 //   const [stage, setStage] = useState(0);
 
 //   useEffect(() => {
@@ -33,4 +33,4 @@ export default AboutPage;
 //   }, []);
 //       <h1>{title}</h1>
 // )
-// export default AboutPage;
+// export default About;
