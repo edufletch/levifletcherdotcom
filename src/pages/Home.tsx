@@ -2,14 +2,14 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 const phrases = [
-  { text: "father", color: "#00d1b2" },
-  { text: "husband", color: "#3273dc" },
-  { text: "UI/UX designer", color: "#ff3860" },
-  { text: "guy who loves HTML & CSS", color: "#ffdd57" },
-  { text: "JS/TS developer", color: "#48c774" },
-  { text: "frontend engineer", color: "#b86bff" },
-  { text: "math teacher", color: "#ff470f" },
-  { text: "creative coder", color: "#00d1b2" },
+  { text: "father.", color: "#00d1b2" },
+  { text: "husband.", color: "#3273dc" },
+  { text: "nerd.", color: "#ff3860" },
+  { text: "guy who loves coding.", color: "#ffdd57" },
+  { text: "JS/TS developer.", color: "#48c774" },
+  { text: "follower of Jesus.", color: "#b86bff" },
+  { text: "teacher.", color: "#ff470f" },
+  { text: "problem solver.", color: "#00d1b2" },
 ];
 
 export default function Home({ toggleTheme }: { toggleTheme: () => void }) {
@@ -68,15 +68,6 @@ export default function Home({ toggleTheme }: { toggleTheme: () => void }) {
             <span className="cursor">|</span>
           </h2>
         </div>
-
-        {/* <h1>Levi Fletcher</h1>
-        <p className="subtitle">Love of people. Love of learning.</p>
-        <p className="lorem">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam id
-          arcu sed lacus vestibulum varius. Donec euismod, nisl sit amet aliquam
-          aliquet, est elit laoreet nisi, ut commodo purus nunc ac turpis.
-        </p> */}
-
         <div className="home-buttons">
           <Link to="/projects" className="btn btn-primary">
             View Projects

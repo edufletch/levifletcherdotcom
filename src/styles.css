@@ -187,6 +187,11 @@ button,
   transform: rotate(-45deg);
 }
 
+/* Hero */
+.hero-entrance {
+  padding-bottom: 1.5em;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;

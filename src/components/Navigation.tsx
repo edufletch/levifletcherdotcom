@@ -12,7 +12,7 @@ export default function Navigation() {
       <nav className="main-nav" aria-label="Main Navigation">
         <NavLink to="/" className="nav-brand">
           <img className="logo" src={logo} alt="Levi Fletcher Logo" />
-          <span>Love of people. Love of learning.</span>
+          Love of people. Love of learning.
         </NavLink>
 
         <button
