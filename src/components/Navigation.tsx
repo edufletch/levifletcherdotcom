@@ -1,63 +1,74 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import ThemeImage from "../assets/ThemeImage";
 import logo from "/LF.svg";
 
-export default function Navigation() {
+// export default function Navigation() {
+export default function Navigation({
+  toggleTheme,
+}: {
+  toggleTheme: () => void;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
+  const closeMenu = () => setIsOpen(false);
 
   return (
     <header>
       <nav className="main-nav" aria-label="Main Navigation">
-        <NavLink to="/" className="nav-brand">
-          <img className="logo" src={logo} alt="Levi Fletcher Logo" />
-          Love of people. Love of learning.
-        </NavLink>
-
-        <button
-          className={`hamburger ${isOpen ? "open" : ""}`}
-          onClick={toggleMenu}
-          aria-expanded={isOpen}
-          aria-label="Toggle navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <div className={`nav-links ${isOpen ? "open" : ""}`}>
-          <NavLink to="/" className="nav-link" onClick={() => setIsOpen(false)}>
-            Home
+        <div className="nav-left-items">
+          {" "}
+          <NavLink to="/" className="nav-brand">
+            <img className="logo" src={logo} alt="Levi Fletcher Logo" />
+            Love of people. Love of learning.
           </NavLink>
-          <NavLink
-            to="/projects"
-            className="nav-link"
-            onClick={() => setIsOpen(false)}
+        </div>
+        <div className="nav-right-items">
+          <button
+            onClick={toggleTheme}
+            className="theme-toggle-btn"
+            aria-label="Toggle Light/Dark Mode"
           >
-            Projects
-          </NavLink>
-          <NavLink
-            to="/experience"
-            className="nav-link"
-            onClick={() => setIsOpen(false)}
-          >
-            Experience
-          </NavLink>
-          <NavLink
-            to="/guestbook"
-            className="nav-link"
-            onClick={() => setIsOpen(false)}
-          >
-            Guestbook
-          </NavLink>
-          <NavLink
-            to="/about"
-            className="nav-link"
-            onClick={() => setIsOpen(false)}
-          >
-            About
-          </NavLink>
+            <ThemeImage></ThemeImage>
+          </button>
+          {/* Hamburger Toggle Button */}
+          <button className="hamburger" onClick={toggleMenu}>
+            <div className={`${isOpen ? "toggle-" : ""}line1`}></div>
+            <div className={`${isOpen ? "toggle-" : ""}line2`}></div>
+            <div className={`${isOpen ? "toggle-" : ""}line3`}></div>
+          </button>
+          <ul className={`nav-links ${isOpen ? "open" : ""}`}>
+            <li>
+              <NavLink to="/" className="nav-link" onClick={closeMenu}>
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/projects" className="nav-link" onClick={closeMenu}>
+                Projects
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/experience"
+                className="nav-link"
+                onClick={closeMenu}
+              >
+                Experience
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/guestbook" className="nav-link" onClick={closeMenu}>
+                Guestbook
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/about" className="nav-link" onClick={closeMenu}>
+                About
+              </NavLink>
+            </li>
+          </ul>
         </div>
       </nav>
     </header>

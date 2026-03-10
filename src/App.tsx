@@ -37,10 +37,11 @@ export default function App() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <Navigation />
+      <Navigation toggleTheme={toggleTheme} />
       <main id="main-content">
         <Routes>
-          <Route path="/" element={<Home toggleTheme={toggleTheme} />} />
+          {/* <Route path="/" element={<Home toggleTheme={toggleTheme} />} /> */}
+          <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/guestbook" element={<Guestbook />} />

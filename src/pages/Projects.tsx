@@ -15,10 +15,7 @@ export default function Projects() {
         ))}
         <span className="sr-only">{title}</span>
       </h1>
-      <p>
-        Here's a collection of things I've built. Hover over the title above to
-        see some fun physics!
-      </p>
+      <p>Here's a collection of things I've built.</p>
     </div>
   );
 }
