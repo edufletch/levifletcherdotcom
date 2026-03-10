@@ -1,16 +1,17 @@
+import Hero from "../components/Hero";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 
-const phrases = [
-  { text: "father.", color: "#00d1b2" },
-  { text: "husband.", color: "#3273dc" },
-  { text: "nerd.", color: "#ff3860" },
-  { text: "guy who loves coding.", color: "#ffdd57" },
-  { text: "JS/TS developer.", color: "#48c774" },
-  { text: "follower of Jesus.", color: "#b86bff" },
-  { text: "teacher.", color: "#ff470f" },
-  { text: "problem solver.", color: "#00d1b2" },
-];
+// const phrases = [
+//   { text: "father.", color: "#00d1b2" },
+//   { text: "husband.", color: "#3273dc" },
+//   { text: "nerd.", color: "#ff3860" },
+//   { text: "guy who loves coding.", color: "#ffdd57" },
+//   { text: "JS/TS developer.", color: "#48c774" },
+//   { text: "follower of Jesus.", color: "#b86bff" },
+//   { text: "teacher.", color: "#ff470f" },
+//   { text: "problem solver.", color: "#00d1b2" },
+// ];
 
 // class TextScramble {
 //   el: HTMLElement;
@@ -82,38 +83,38 @@ const phrases = [
 // }
 
 export default function Home() {
-  const [displayText, setDisplayText] = useState("");
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  // const [displayText, setDisplayText] = useState("");
+  // const [phraseIndex, setPhraseIndex] = useState(0);
+  // const [isDeleting, setIsDeleting] = useState(false);
+  // const [typingSpeed, setTypingSpeed] = useState(150);
 
-  useEffect(() => {
-    const handleTyping = () => {
-      const currentPhrase = phrases[phraseIndex].text;
+  // useEffect(() => {
+  //   const handleTyping = () => {
+  //     const currentPhrase = phrases[phraseIndex].text;
 
-      if (isDeleting) {
-        setDisplayText(currentPhrase.substring(0, displayText.length - 1));
-        setTypingSpeed(50);
-      } else {
-        setDisplayText(currentPhrase.substring(0, displayText.length + 1));
-        setTypingSpeed(100 + Math.random() * 100);
-      }
+  //     if (isDeleting) {
+  //       setDisplayText(currentPhrase.substring(0, displayText.length - 1));
+  //       setTypingSpeed(50);
+  //     } else {
+  //       setDisplayText(currentPhrase.substring(0, displayText.length + 1));
+  //       setTypingSpeed(100 + Math.random() * 100);
+  //     }
 
-      if (!isDeleting && displayText === currentPhrase) {
-        setTimeout(() => setIsDeleting(true), 2000);
-      } else if (isDeleting && displayText === "") {
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-      }
-    };
+  //     if (!isDeleting && displayText === currentPhrase) {
+  //       setTimeout(() => setIsDeleting(true), 2000);
+  //     } else if (isDeleting && displayText === "") {
+  //       setIsDeleting(false);
+  //       setPhraseIndex((prev) => (prev + 1) % phrases.length);
+  //     }
+  //   };
 
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, phraseIndex, typingSpeed]);
+  //   const timer = setTimeout(handleTyping, typingSpeed);
+  //   return () => clearTimeout(timer);
+  // }, [displayText, isDeleting, phraseIndex, typingSpeed]);
   return (
     <div className="home-container">
       <div className="home-content">
-        <div className="hero-entrance">
+        {/* <div className="hero-entrance">
           <h1 className="hero-title">Hello!</h1>
           <h2>
             My name is Levi Fletcher.
@@ -127,7 +128,9 @@ export default function Home() {
             </span>
             <span className="cursor">|</span>
           </h2>
-        </div>
+        </div> */}
+
+        <Hero></Hero>
         <div className="home-buttons">
           <Link to="/projects" className="btn btn-primary">
             View Projects
@@ -136,6 +139,7 @@ export default function Home() {
             Sign Guestbook
           </Link>
         </div>
+
         {/* <div className="social-links">
           <a href="#" aria-label="GitHub Profile">
             <svg

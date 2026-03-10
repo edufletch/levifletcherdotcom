@@ -13,7 +13,7 @@ export default function Projects() {
             {char}
           </span>
         ))}
-        <span className="sr-only">{title}</span>
+        <span className="screen-reader-only">{title}</span>
       </h1>
       <p>Here's a collection of things I've built.</p>
     </div>
