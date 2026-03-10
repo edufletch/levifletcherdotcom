@@ -79,7 +79,7 @@ a {
   background: var(--bg-color);
   color: var(--link-color);
   padding: 1rem;
-  z-index: 2200;
+  z-index: 3000;
   transition: top 0.2s;
 }
 
@@ -95,7 +95,7 @@ a {
   padding: 1rem 2rem;
   background: var(--nav-bg);
   position: relative;
-  z-index: 1000;
+  z-index: 2000;
 }
 
 /* Accessible Hit Areas */
@@ -140,6 +140,10 @@ ul {
   text-decoration-thickness: 3px;
 }
 
+.nav-left-items {
+  z-index: 2010; /* Above mobile menu */
+}
+
 .nav-brand {
   font-weight: bold;
   font-size: 1.25rem;
@@ -155,14 +159,11 @@ ul {
 .nav-right-items {
   display: flex;
   flex-direction: row;
-  /* position: absolute; */
   top: 100%;
   right: 0;
   width: auto;
   background: var(--nav-bg);
-  /* padding: 1rem; */
   gap: 1.5rem;
-  /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
 }
 
 .hamburger {
@@ -282,85 +283,70 @@ ul {
   max-width: 300px;
   height: auto;
   cursor: pointer;
-  z-index: 2000; /* Above mobile menu */
 }
 
 /* Theme Toggle Button */
 .theme-toggle-btn {
-  /* display: flex; */
   background: none;
   border: none;
-  padding: 0;
   cursor: pointer;
-  /* background: var(--nav-bg);
-  color: var(--text-color);
-  border: 2px solid var(--border-color);
-  border-radius: 20px;
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-bottom: 2rem;
-  display: inline-flex; */
 }
 
 .sun-and-clouds {
-  /* padding: 0px;
-  margin-right: 0px; */
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .sun {
   z-index: var(--sun-z);
-  /* display: inline-block; */
   width: 20px;
   height: 20px;
   background: linear-gradient(to right, #fcbb04, #fffc00);
   border-radius: 50%;
-  margin-left: -8px;
-  margin-right: -5px;
 }
 
 .clouds {
   z-index: var(--cloud-z);
-  display: inline-flex;
-  /* width: auto; */
+  display: flex;
+}
+
+.cloud-1 {
   background-color: var(--cloud-color);
 }
 
 .cloud-1-left {
   width: 10px;
   height: 10px;
-  /* margin-bottom: -5px;
-  margin-right: -2px; */
-  border: 10px;
-  border-radius: 5px 5px 0 5px;
-  overflow: hidden;
+  margin-top: 9px;
+  margin-left: 3px;
+  border-radius: 50% 50% 0 50%;
 }
 
 .cloud-1-right {
   width: 15px;
   height: 15px;
-  margin-left: -2px;
-  margin-right: -4px;
-  margin-bottom: -5px;
+  margin-top: 4px;
+  margin-left: -4px;
+  margin-right: -12px;
   border-radius: 50% 50% 50% 0;
 }
 
+.cloud-2 {
+  background-color: var(--cloud-color);
+}
+
 .cloud-2-left {
-  width: 10px;
-  height: 10px;
-  margin-left: -2px;
-  margin-right: -3px;
-  margin-bottom: 2px;
+  width: 11px;
+  height: 11px;
+  margin-top: 1px;
+  margin-right: -4px;
+  margin-left: -6px;
   border-radius: 50% 50% 0 50%;
 }
 
 .cloud-2-right {
-  width: 8px;
-  height: 8px;
-  margin-bottom: 2px;
+  width: 9px;
+  height: 9px;
+  margin-top: 3px;
   border-radius: 50% 50% 50% 0;
 }
 
@@ -592,15 +578,7 @@ ul {
 
 /* Mobile */
 @media (max-width: 1000px) {
-  /* Accessibility: Typography & Focus States */
-
   /* Navigation & Hamburger */
-  /* .nav-left-items{
-} */
-
-  /* .nav-right-items {
-  } */
-
   .nav-links {
     /* Fixed overlay style */
     position: fixed;
@@ -636,22 +614,23 @@ ul {
   /* Perfect Hamburger to X Animation (Antelope Media style) */
   /* TODO - Center hamburger lines in div */
   .hamburger {
-    display: block;
-    position: relative;
+    z-index: 2100; /* Above mobile menu */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     width: 44px;
     height: 44px;
     background: transparent;
     border: none;
     cursor: pointer;
-    padding: 0;
-    z-index: 2100; /* Above mobile menu */
+    gap: 5px;
   }
 
-  .hamburger div {
+  .hamburger-line {
     width: 25px;
     height: 3px;
     background: var(--text-color);
-    margin: 5px;
     transition: 0.3s;
   }
 

@@ -34,9 +34,15 @@ export default function Navigation({
           </button>
           {/* Hamburger Toggle Button */}
           <button className="hamburger" onClick={toggleMenu}>
-            <div className={`${isOpen ? "toggle-" : ""}line1`}></div>
-            <div className={`${isOpen ? "toggle-" : ""}line2`}></div>
-            <div className={`${isOpen ? "toggle-" : ""}line3`}></div>
+            <div
+              className={`hamburger-line ${isOpen ? "toggle-" : ""}line1`}
+            ></div>
+            <div
+              className={`hamburger-line ${isOpen ? "toggle-" : ""}line2`}
+            ></div>
+            <div
+              className={`hamburger-line ${isOpen ? "toggle-" : ""}line3`}
+            ></div>
           </button>
           <ul className={`nav-links ${isOpen ? "open" : ""}`}>
             <li>
