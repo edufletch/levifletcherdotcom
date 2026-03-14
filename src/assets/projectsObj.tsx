@@ -1,4 +1,6 @@
-// interface ProjectsObj {
+// // https://www.w3schools.com/howto/howto_css_cards.asp
+
+// type ProjectsObj = {
 //   projects: {
 //     name: string;
 //     image: string;
@@ -7,19 +9,15 @@
 //     blurb: string;
 //     link: string;
 //   };
-// }
+// };
 
-// //www.w3schools.com/howto/howto_css_cards.asp
+// type ProjectsObjObj = {
+//   projects: ProjectsObj;
+// };
 
-// https: const projectsObj: ProjectsObj = {
-//   proj1: {
-//     name: "",
-//     image: "",
-//   },
-//   proj2: {
-//     name: "",
-//     image: "",
-//   },
+// const projectsObj: ProjectsObjObj = {
+//   project1,
+//   project2,
 // };
 
 // export default projectsObj;

@@ -1,4 +1,7 @@
+import getRandomInt from "../assets/randomInt";
 import { useEffect, useState } from "react";
+
+const imAOptions = ["none", "textScramble", "horizontalSlide", "verticalSlide"];
 
 const phrases = [
   { text: "father.", color: "#00d1b2" },
@@ -11,7 +14,7 @@ const phrases = [
   { text: "problem solver.", color: "#00d1b2" },
 ];
 
-// class TextScramble {
+// class {
 //   el: HTMLElement;
 //   chars: string;
 //   queue: any[];
@@ -81,6 +84,7 @@ const phrases = [
 // }
 
 export default function Hero() {
+  const [imAState, setImAState] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -112,9 +116,11 @@ export default function Hero() {
   return (
     <div className="hero-entrance">
       <h1 className="hero-title">Hello!</h1>
-      <h2>
+      <h2 onClick={() => setImAState(getRandomInt(0, imAOptions.length))}>
+        Current state:${imAState}
+        <br></br>
         My name is Levi Fletcher.
-        <br />
+        <br></br>
         I'm a{" "}
         <span
           className="scramble-text"
