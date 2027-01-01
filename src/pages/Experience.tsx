@@ -1,4 +1,4 @@
-// Dates marked "Dates to confirm" still need Levi's real years.
+// Kigali and Western Sierra years are inferred; Levi to confirm.
 type Role = {
   title: string;
   place: string;
@@ -12,9 +12,20 @@ const roles: Role[] = [
     place: "John Adams Academy, Lincoln",
     years: "2026 to present",
     points: [
-      "Lead middle school (grades 6 to 8) student behavior and coordinate Student Study Teams.",
-      "Moving discipline toward a restorative approach that corrects and builds character, not just punishes.",
+      "Lead middle school (grades 6 to 8) discipline and behavior systems with a focus on restorative, relationship-centered practices.",
+      "Coordinate the Scholar Success Team process, partnering with families, counselors and staff on plans for students who need extra support.",
       "Built tardy and attendance tools that cut hours of manual report work to about five minutes, now shared with assistant principals at other sites.",
+    ],
+  },
+  {
+    title: "Teacher, Math and CTE Media",
+    place: "Roseville Joint Union High School District",
+    years: "2011 to 2018, 2024 to 2026",
+    points: [
+      "Launched the CTE Media pathway at Antelope High School, including a student-created video bulletin shared schoolwide.",
+      "Served as Math Department Coordinator and Site Technology Coordinator at Roseville High School, and on the district Math Instructional Team.",
+      "Led the district rollout of Integrated Math 2 as Lead Teacher.",
+      "Designed a differentiated, self-paced classroom for students repeating Integrated Math 1, and most of them passed.",
     ],
   },
   {
@@ -22,39 +33,36 @@ const roles: Role[] = [
     place: "Great Minds (Eureka Math)",
     years: "2018 to 2024",
     points: [
-      "Tech lead for how the team built interactive math tools for students and teachers.",
-      "Led the shared coding library and coding style, onboarding and training for other developers.",
+      "Started a group of developers to build and maintain the shared code library the whole team used.",
+      "Wrote the team's coding style guidelines to reduce bugs and keep code readable and stable.",
+      "Trained new developers in JavaScript and GeoGebra, and led a global group of freelance developers.",
     ],
   },
   {
-    title: "High School Teacher, Math and CTE Media",
-    place: "Roseville Joint Union High School District",
-    years: "Dates to confirm",
-    points: [
-      "Taught high school math and CTE Media, including independent study and credit recovery courses.",
-      "Built the CTE Media program at Antelope High School, with its courses, an industry advisory board and free professional software for students.",
-      "Designed a combined Integrated Math 1 class for students who failed the first quarter, rebuilding fraction and integer skills; most of them passed.",
-      "Served on the district Math Instructional Team and as Department Coordinator and Technology Coordinator.",
-    ],
+    title: "Adjunct Professor of Mathematics",
+    place: "Jessup University, Rocklin",
+    years: "2019 to 2024",
+    points: ["Taught a range of math courses, both in person and online."],
   },
   {
-    title: "Adjunct Math Professor",
-    place: "Jessup University",
-    years: "Dates to confirm",
-    points: ["Taught college math online and in person."],
+    title: "Middle School Math Teacher",
+    place: "Western Sierra Collegiate Academy",
+    years: "2010 to 2011",
+    points: ["Taught middle school math."],
   },
   {
-    title: "Teacher",
+    title: "Math and PE Teacher",
     place: "Kigali International Community School, Rwanda",
-    years: "Dates to confirm",
-    points: ["Taught at an international school in Kigali."],
+    years: "2009 to 2010",
+    points: ["Taught math and physical education at an international school in Kigali."],
   },
 ];
 
 const education = [
-  "Ed.D. in Educational Technology, Boise State University (doctoral candidate)",
-  "M.Ed. in Educational Technology, Boise State University",
-  "Graduate Certificate in School Technology Coordination",
+  "Doctor of Education in Educational Technology, Boise State University (in progress, ABD)",
+  "Master of Educational Technology, Boise State University, with a certificate in School Technology Coordination",
+  "Administrative Services Credential",
+  "Single Subject Teaching Credential in Mathematics, California State University, Sacramento",
 ];
 
 const colors = ["exp-blue", "exp-red", "exp-green"];
