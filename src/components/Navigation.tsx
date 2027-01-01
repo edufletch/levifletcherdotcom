@@ -65,11 +65,6 @@ export default function Navigation({
               </NavLink>
             </li>
             <li>
-              <NavLink to="/guestbook" className="nav-link" onClick={closeMenu}>
-                Guestbook
-              </NavLink>
-            </li>
-            <li>
               <NavLink to="/about" className="nav-link" onClick={closeMenu}>
                 About
               </NavLink>

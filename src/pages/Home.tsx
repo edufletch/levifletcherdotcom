@@ -135,8 +135,8 @@ export default function Home() {
           <Link to="/projects" className="btn btn-primary">
             View Projects
           </Link>
-          <Link to="/guestbook" className="btn btn-secondary">
-            Sign Guestbook
+          <Link to="/experience" className="btn btn-secondary">
+            See My Experience
           </Link>
         </div>
 

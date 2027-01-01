@@ -443,39 +443,6 @@ ul {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-/* Guestbook Layout */
-.guestbook-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-  margin-top: 3rem;
-}
-
-.highlight-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: inherit;
-  font-weight: 600;
-}
-
-.highlight-card img {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid var(--link-color);
-  padding: 4px;
-  transition: transform 0.2s ease;
-}
-
-.highlight-card:hover img {
-  transform: scale(1.1);
-}
-
 /* About Page (Hirok.io Sequence) */
 .about-sequence {
   display: flex;
@@ -646,4 +613,46 @@ ul {
   .toggle-line3 {
     transform: rotate(45deg) translate(-5px, -6px);
   }
+}
+
+/* Experience details */
+.exp-meta {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.exp-points {
+  text-align: left;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  padding-left: 1.25rem;
+}
+
+.exp-points li + li {
+  margin-top: 0.75rem;
+}
+
+/* Projects */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.project-card h2 {
+  margin-top: 0;
+}
+
+/* About */
+.about-page p {
+  max-width: 70ch;
+  font-size: 1.15rem;
+  line-height: 1.7;
 }

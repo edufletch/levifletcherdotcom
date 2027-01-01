@@ -1,7 +1,4 @@
-import getRandomInt from "../assets/randomInt";
 import { useEffect, useState } from "react";
-
-const imAOptions = ["none", "textScramble", "horizontalSlide", "verticalSlide"];
 
 const phrases = [
   { text: "father.", color: "#00d1b2" },
@@ -10,6 +7,8 @@ const phrases = [
   { text: "guy who loves coding.", color: "#ffdd57" },
   { text: "JS/TS developer.", color: "#48c774" },
   { text: "follower of Jesus.", color: "#b86bff" },
+  { text: "assistant principal.", color: "#ff9f1c" },
+  { text: "school administrator.", color: "#3298dc" },
   { text: "teacher.", color: "#ff470f" },
   { text: "problem solver.", color: "#00d1b2" },
 ];
@@ -84,7 +83,6 @@ const phrases = [
 // }
 
 export default function Hero() {
-  const [imAState, setImAState] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -116,12 +114,10 @@ export default function Hero() {
   return (
     <div className="hero-entrance">
       <h1 className="hero-title">Hello!</h1>
-      <h2 onClick={() => setImAState(getRandomInt(0, imAOptions.length))}>
-        Current state:${imAState}
-        <br></br>
+      <h2>
         My name is Levi Fletcher.
         <br></br>
-        I'm a{" "}
+        I'm {/^[aeiou]/i.test(phrases[phraseIndex].text) ? "an" : "a"}{" "}
         <span
           className="scramble-text"
           style={{ color: phrases[phraseIndex].color }}

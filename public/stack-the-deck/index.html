@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stack the Deck</title>
+<meta name="claude:search" content="Stack the Deck is a blackjack deck-building card game. You play hands of twenty-one against a dealer, win chips, and spend them in a shop between tables to add special cards to your deck or burn cards out of it. You start each run by picking a perk such as Lucky Coin, Peek or Head Start. Each table has a chip goal and the dealer learns new tricks as you climb. Teal felt table with cream cards and gold accents, built for phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--felt:#0d3b38;--deep:#082725;--card:#fbf6ea;--ink:#1d1a16;--gold:#f2c14e;--coral:#ff6b4a;--red:#c8323b;--mut:#a9cdc7;--cw:clamp(54px,17vw,86px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:#f6f1e3;font:16px/1.45 Nunito,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 35%,#16574f 0%,#0d3b38 45%,#061d1c 100%) fixed;overflow-x:clip}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 14px 0}
+header{display:flex;flex-direction:column;gap:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:34px/1.05 Righteous,sans-serif;margin:0;color:var(--gold);text-shadow:0 2px 0 #7a5a12}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:800;color:var(--mut);font-size:14px}
+.stats b{color:#fff;font-size:17px}
+.goal{height:10px;border-radius:6px;background:var(--deep);overflow:hidden;border:1px solid #1f6a62}
+.goal i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .4s}
+.trick{font-size:13px;color:var(--mut)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:14px 0}
+.zone{background:rgba(0,0,0,.16);border:1px solid rgba(242,193,78,.22);border-radius:18px;padding:10px 12px 14px}
+.lab{display:flex;justify-content:space-between;font-weight:800;color:var(--mut);font-size:14px;margin-bottom:8px}
+.lab b{color:#fff;font:22px/1 Righteous,sans-serif}
+.hand{display:flex;min-height:calc(var(--cw)*1.4);padding-left:4px}
+.hand .card+.card{margin-left:calc(var(--cw)*-.22)}
+.card{flex:none;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:9px;background:var(--card);color:var(--ink);position:relative;box-shadow:0 4px 10px rgba(0,0,0,.45);display:grid;place-items:center;font-family:Righteous,sans-serif}
+.card .r{position:absolute;top:5px;left:7px;font-size:calc(var(--cw)*.24);line-height:1;text-align:center}
+.card .s{font-size:calc(var(--cw)*.5)}
+.card.red{color:var(--red)}
+.card.back{background:repeating-linear-gradient(45deg,#0f4a45 0 7px,#14605a 7px 14px);border:4px solid var(--card)}
+.card.back::after{content:"";width:46%;height:46%;border:3px solid var(--gold);border-radius:50%}
+.card.sp{background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;border:3px solid var(--gold)}
+.card.sp .g{font-size:calc(var(--cw)*.5);line-height:1}
+.card.sp .nm{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:800 calc(var(--cw)*.14)/1 Nunito,sans-serif}
+.card.new{animation:in .35s ease-out}
+@keyframes in{from{transform:translateY(-40px) rotate(-8deg);opacity:0}}
+.msg{min-height:48px;text-align:center;font-weight:800;font-size:17px;display:grid;place-items:center;padding:0 6px}
+.msg.win{color:var(--gold)}.msg.lose{color:var(--coral)}
+footer{position:sticky;bottom:0;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#061d1c 30%)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+button{font:800 17px/1 Nunito,sans-serif;min-height:52px;border-radius:14px;border:2px solid var(--gold);background:transparent;color:var(--gold);padding:0 12px;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--gold);color:#2a1f05}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.small{min-height:40px;font-size:15px;border-radius:12px;flex:none}
+.bets{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.chip{flex:none;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;border:4px dashed #fff;background:var(--coral);color:#fff;font-size:16px}
+.chip.on{background:var(--gold);color:#2a1f05;border-style:solid;transform:scale(1.08)}
+.sheet{position:fixed;inset:0;background:rgba(3,15,14,.82);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet[hidden]{display:none}
+.panel{background:var(--felt);border:2px solid var(--gold);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.panel h2{font:28px/1.1 Righteous,sans-serif;color:var(--gold);margin:0 0 6px}
+.panel p{margin:4px 0 12px;color:#e4efe9}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(242,193,78,.2)}
+.item .t{flex:1}.item .t b{display:block;font-size:17px}.item .t span{font-size:14px;color:var(--mut)}
+.mini{--cw:48px}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.counts span{background:var(--deep);border-radius:8px;padding:4px 8px;font-weight:800;font-size:14px}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.grid button{padding:0;border:0;min-height:0;background:none;border-radius:9px}
+@media (prefers-reduced-motion:reduce){.card.new{animation:none}.goal i{transition:none}}
+</style></head><body>
+<div id="app"></div>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
+<script>
+{
+const SU=['\u2660','\u2665','\u2666','\u2663'].map(s=>s+'\uFE0E');
+const RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const SP={
+ wild:{name:'Chameleon',g:'\u2726',c:'#7c5cff',p:60,txt:'In your hand it counts as whatever you need (1 to 11). If the dealer gets it, it is just a 2.'},
+ feather:{name:'Feather',g:'\u25CC',c:'#2f8fc4',p:40,txt:'Worth 1 for you, a totally safe hit. Worth 10 for the dealer.'},
+ trip:{name:'Tripwire',g:'\u25B2',c:'#e0533a',p:50,txt:'Worth 3. If the dealer draws it, they must take one extra card, even on 20.'},
+ gold:{name:'Gold Bar',g:'\u25C6',c:'#c58f14',p:70,txt:'Worth 10. Win a hand while holding it and you get paid double.'},
+ mirror:{name:'Mirror',g:'\u224B',c:'#2fa776',p:45,txt:'Copies the card right before it in the hand. As a first card it is worth 10.'}
+};
+const PERKS={
+ coin:{name:'Lucky Coin',g:'\u25CE',c:'#c58f14',txt:'Once per table, a hand that busts flips to 21 instead.'},
+ peek:{name:'Peek',g:'\u25C9',c:'#2f8fc4',txt:'On the first hand of every table, the dealer\u2019s hidden card is face up.'},
+ head:{name:'Head Start',g:'\u2191',c:'#2fa776',txt:'Start the run with 175 chips instead of 100, so you can bet bigger.'}
+};
+const HANDS=5,GOALS=[40,60,90,130,180,250];
+const goal=t=>GOALS[t-1]??Math.round(250*1.35**(t-6)/10)*10;
+const tricks=t=>[t>=2&&'hits soft 17',t>=4&&'wins all ties',t>=6&&'pays blackjack only 1 to 1'].filter(Boolean);
+const trickTxt=t=>{const x=tricks(t);return x.length?'Dealer '+x.join(', ')+'.':'Dealer stands on 17. Blackjack pays 3 to 2.'};
+let uid=0;
+const std=()=>{const d=[];for(let s=0;s<4;s++)for(const r of RK)d.push({id:++uid,r,s});return d};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({chips:100,start:100,t:1,h:0,deck:std(),bet:10,betNow:10,ph:'perk',perk:null,coin:false,flip:false,p:[],d:[],hide:true,pile:[],owed:0,burn:20,offers:[],view:null,burning:false,tone:'',best:1,
+ msg:'Win 40 chips in 5 hands to clear table 1. Pick a bet and deal.'});
+let S,shown=new Set();
+
+function draw(){
+ if(!S.pile.length){const used=new Set([...S.p,...S.d].map(c=>c.id));S.pile=shuffle(S.deck.filter(c=>!used.has(c.id)))}
+ return S.pile.pop()||{id:++uid,r:'10',s:0};
+}
+function opts(c,who,prev){
+ if(c.sp){
+  if(c.sp==='wild')return who==='p'?[1,2,3,4,5,6,7,8,9,10,11]:[2];
+  if(c.sp==='feather')return who==='p'?[1]:[10];
+  if(c.sp==='trip')return[3];
+  if(c.sp==='gold')return[10];
+  if(c.sp==='mirror')return prev||[10];
+ }
+ if(c.r==='A')return[1,11];
+ return[+c.r||10];
+}
+function score(hand,who){
+ let T=new Set([0]),prev=null;
+ for(const c of hand){const o=opts(c,who,prev);prev=o;const N=new Set();for(const t of T)for(const v of o)N.add(Math.min(t+v,40));T=N}
+ const a=[...T],ok=a.filter(x=>x<=21),v=ok.length?Math.max(...ok):Math.min(...a);
+ return{v,bust:v>21,soft:v<=21&&T.has(v-10)&&hand.some(c=>c.r==='A'||c.sp==='mirror')};
+}
+const bj=(h,w)=>h.length===2&&score(h,w).v===21;
+const pScore=()=>S.flip?{v:21,bust:false,soft:false}:score(S.p,'p');
+function bust(v,txt){if(S.perk==='coin'&&S.coin){S.coin=false;S.flip=true;S.msg='Lucky Coin! Your '+v+' flips to 21.';stand(true);return}S.hide=false;settle('lose',txt)}
+function pick(k){if(!PERKS[k])return;S.perk=k;if(k==='head'){S.chips=175;S.start=175}S.coin=k==='coin';S.ph='bet';S.msg=PERKS[k].name+' is yours. Win '+goal(1)+' chips in 5 hands to clear table 1.';render()}
+
+function deal(){
+ if(S.bet>S.chips)S.bet=betOpts().pop()||S.chips;
+ S.betNow=S.bet;S.chips-=S.bet;S.p=[];S.d=[];S.hide=true;S.tone='';S.msg='';S.flip=false;shown.clear();
+ S.pile=shuffle(S.deck.slice());S.ph='play';if(S.perk==='peek'&&S.h===0)S.msg='Peek is on: the dealer\u2019s hidden card is face up this hand.';
+ S.p.push(draw());S.d.push(draw());S.p.push(draw());S.d.push(draw());
+ const pb=bj(S.p,'p'),db=bj(S.d,'d');
+ if(pb||db){S.hide=false;settle(pb&&db?'push':pb?'bj':'lose',db&&!pb?'Dealer has blackjack.':'')}
+ else{if(score(S.p,'p').v===21){stand();return}render()}
+}
+function hit(){
+ S.p.push(draw());const s=score(S.p,'p');
+ if(s.bust)bust(s.v,'You bust with '+s.v+'.');
+ else if(s.v===21)stand();else render();
+}
+function dbl(){
+ S.chips-=S.betNow;S.betNow*=2;S.p.push(draw());const s=score(S.p,'p');
+ if(s.bust)bust(s.v,'You doubled and bust with '+s.v+'.');else stand();
+}
+function stand(keep){S.ph='dealer';S.hide=false;S.owed=S.d.filter(c=>c.sp==='trip').length;if(!keep)S.msg='Dealer plays...';render();setTimeout(dstep,650)}
+function dstep(){
+ const s=score(S.d,'d');let go=false;
+ if(!s.bust){if(s.v<17||(s.v===17&&s.soft&&S.t>=2))go=true;else if(S.owed>0){S.owed--;go=true;S.msg='Tripwire! The dealer has to draw again.'}}
+ if(go){const c=draw();S.d.push(c);if(c.sp==='trip')S.owed++;render();setTimeout(dstep,650);return}
+ const ps=pScore(),ds=score(S.d,'d');
+ if(ds.bust)settle('win','Dealer busts with '+ds.v+'.');
+ else if(ps.v>ds.v)settle('win',ps.v+' beats '+ds.v+'.');
+ else if(ps.v<ds.v)settle('lose',ds.v+' beats '+ps.v+'.');
+ else if(S.t>=4)settle('lose','Tie at '+ps.v+', and this dealer wins ties.');
+ else settle('push','Tie at '+ps.v+'.');
+}
+function settle(res,why){
+ const b=S.betNow,gold=S.p.some(c=>c.sp==='gold')&&(res==='win'||res==='bj');let pay=0,txt;
+ if(res==='bj'){pay=b+(S.t>=6?b:b*1.5);txt='Blackjack!'}
+ else if(res==='win'){pay=2*b;txt='You win'}
+ else if(res==='push'){pay=b;txt='Push'}
+ else txt='Dealer takes it';
+ if(gold){pay+=b;txt+=' with the Gold Bar bonus'}
+ pay=Math.floor(pay);S.chips+=pay;const net=pay-b;
+ S.msg=(why?why+' ':'')+txt+'. '+(net>0?'+'+net:net<0?String(net):'No change')+(net?' chips.':'.');
+ S.tone=net>0?'win':net<0?'lose':'';S.ph='done';S.h++;render();
+}
+function next(){
+ const gained=S.chips-S.start;
+ if(S.h>=HANDS){
+  if(gained>=goal(S.t)){S.ph='shop';S.burning=false;S.offers=shuffle(Object.keys(SP)).slice(0,3).map(k=>({k,sold:false}));S.aceSold=false}
+  else{S.ph='over';S.overWhy='You finished table '+S.t+' up '+gained+' chips, but needed '+goal(S.t)+'.'}
+ }else if(S.chips<10){S.ph='over';S.overWhy='You ran out of chips on table '+S.t+'.'}
+ else{S.ph='bet';S.p=[];S.d=[];S.tone='';S.msg='Hand '+(S.h+1)+' of '+HANDS+'. Place your bet.'}
+ render();
+}
+const price=k=>Math.round(SP[k].p*(1+(S.t-1)*.3)/5)*5;
+const acePrice=()=>Math.round(30*(1+(S.t-1)*.3)/5)*5;
+function buy(k){const o=S.offers.find(x=>x.k===k&&!x.sold);if(!o||S.chips<price(k))return;S.chips-=price(k);o.sold=true;S.deck.push({id:++uid,sp:k});render()}
+function ace(){if(S.aceSold||S.chips<acePrice())return;S.chips-=acePrice();S.aceSold=true;S.deck.push({id:++uid,r:'A',s:Math.random()*4|0});render()}
+function burnCard(id){if(S.chips<S.burn||S.deck.length<=20)return;S.deck=S.deck.filter(c=>c.id!==id);S.chips-=S.burn;S.burn+=10;S.burning=false;render()}
+function leave(){
+ S.t++;S.coin=S.perk==='coin';S.best=Math.max(S.best,S.t);S.h=0;S.start=S.chips;S.ph='bet';S.p=[];S.d=[];S.tone='';
+ const nt=tricks(S.t).length>tricks(S.t-1).length?' New dealer trick: '+tricks(S.t).at(-1)+'.':'';
+ S.msg='Table '+S.t+': win '+goal(S.t)+' chips in '+HANDS+' hands.'+nt;
+ if(S.chips<10){S.ph='over';S.overWhy='You spent it all in the shop. Bold move.'}
+ render();
+}
+const betOpts=()=>[10,25,50,100,250,500,1000].filter(v=>v<=S.chips);
+
+function card(c,who,hidden,extra){
+ const nw=extra?'':(shown.has(c.id+who)?'':'new');if(!extra)shown.add(c.id+who);
+ if(hidden)return`<div class="card back ${nw}"></div>`;
+ if(c.sp){const s=SP[c.sp];return`<div class="card sp ${nw}" style="--c:${s.c}"><span class="g">${s.g}</span><span class="nm">${s.name}</span></div>`}
+ return`<div class="card ${c.s===1||c.s===2?'red':''} ${nw}"><span class="r">${c.r}<br>${SU[c.s]}</span><span class="s">${SU[c.s]}</span></div>`;
+}
+function render(){
+ const hid=S.hide&&!(S.perk==='peek'&&S.h===0);
+ const gained=S.chips-S.start,g=goal(S.t),pct=Math.max(0,Math.min(100,gained/g*100));
+ const ps=S.p.length?pScore().v:'',ds=S.d.length?(hid?score([S.d[0]],'d').v+' + ?':score(S.d,'d').v):'';
+ let ctl='';
+ if(S.ph==='bet'){
+  ctl=`<div class="bets">${betOpts().map(v=>`<button class="chip ${v===S.bet?'on':''}" data-a="bet" data-v="${v}" aria-label="Bet ${v}">${v}</button>`).join('')}</div>
+  <div class="row"><button class="go" data-a="deal">Deal for ${Math.min(S.bet,S.chips)}</button></div>`;
+ }else if(S.ph==='play'){
+  ctl=`<div class="row"><button class="go" data-a="hit">Hit</button><button data-a="stand">Stand</button><button data-a="dbl" ${S.p.length===2&&S.chips>=S.betNow?'':'disabled'}>Double</button></div>`;
+ }else if(S.ph==='dealer'){ctl=`<div class="row"><button disabled>Dealer is drawing...</button></div>`}
+ else if(S.ph==='done'){ctl=`<div class="row"><button class="go" data-a="next">${S.h>=HANDS?'Finish table':'Next hand'}</button></div>`}
+ document.getElementById('app').innerHTML=`
+ <header>
+  <div class="top"><h1>Stack the Deck</h1><button class="small" data-a="deck">Deck (${S.deck.length})</button></div>
+  <div class="stats"><span>Chips <b>${S.chips}</b></span><span>Table <b>${S.t}</b></span><span>Hand <b>${Math.min(S.h+(S.ph==='done'?0:1),HANDS)}/${HANDS}</b></span><span>Goal <b>${gained>=0?'+':''}${gained}/${g}</b></span></div>
+  <div class="goal" aria-label="Table goal progress"><i style="width:${pct}%"></i></div>
+  <div class="trick">${trickTxt(S.t)}${S.perk?' Perk: '+PERKS[S.perk].name+(S.perk==='coin'?(S.coin?' (ready)':' (used this table)'):''):''}</div>
+ </header>
+ <main>
+  <section class="zone"><div class="lab"><span>Dealer</span><b>${ds}</b></div><div class="hand">${S.d.map((c,i)=>card(c,'d',i===1&&hid)).join('')}</div></section>
+  <div class="msg ${S.tone}" aria-live="polite">${S.msg}</div>
+  <section class="zone"><div class="lab"><span>You${S.p.length?' \u00B7 bet '+S.betNow:''}</span><b>${ps}</b></div><div class="hand">${S.p.map(c=>card(c,'p')).join('')}</div></section>
+ </main>
+ <footer>${ctl}</footer>`;
+ sheet();
+}
+function deckView(burn){
+ const counts=RK.map(r=>[r,S.deck.filter(c=>c.r===r).length]).filter(x=>x[1]);
+ const sps=Object.keys(SP).map(k=>[k,S.deck.filter(c=>c.sp===k).length]).filter(x=>x[1]);
+ if(burn){
+  const sorted=S.deck.slice().sort((a,b)=>(a.sp?99:RK.indexOf(a.r))-(b.sp?99:RK.indexOf(b.r)));
+  return`<h2>Burn a card</h2><p>Tap a card to remove it from your deck for ${S.burn} chips. Thin out the cards that hurt you.</p>
+  <div class="grid mini">${sorted.map(c=>`<button data-a="burnc" data-v="${c.id}" aria-label="Burn this card">${card(c,'x',false,1)}</button>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button data-a="cancelburn">Never mind</button></div>`;
+ }
+ return`<h2>Your deck</h2><p>You and the dealer both draw from this deck, and it is shuffled fresh every hand. Special cards act differently depending on who gets them.</p>
+ <div class="counts">${counts.map(([r,n])=>`<span>${r} \u00D7${n}</span>`).join('')}</div>
+ ${sps.length?sps.map(([k,n])=>`<div class="item"><div class="mini">${card({sp:k},'x',false,1)}</div><div class="t"><b>${SP[k].name} \u00D7${n}</b><span>${SP[k].txt}</span></div></div>`).join(''):'<p>No special cards yet. Clear a table to visit the shop.</p>'}`;
+}
+function sheet(){
+ const el=document.getElementById('sheet'),pn=document.getElementById('panel');let h='';
+ if(S.ph==='perk'){h=`<h2>Pick a starter perk</h2><p>Choose one before your first hand. It lasts the whole run.</p>${Object.keys(PERKS).map(k=>`<div class="item"><div class="mini"><div class="card sp" style="--c:${PERKS[k].c}"><span class="g">${PERKS[k].g}</span></div></div><div class="t"><b>${PERKS[k].name}</b><span>${PERKS[k].txt}</span></div><button class="small go" data-a="perk" data-v="${k}">Pick</button></div>`).join('')}`}
+ else if(S.ph==='shop'){
+  if(S.burning)h=deckView(true);
+  else h=`<h2>Table ${S.t} cleared!</h2><p>You have <b>${S.chips}</b> chips. Spend some to stack your deck, then head to table ${S.t+1} (goal: win ${goal(S.t+1)}).</p>
+  ${S.offers.map(o=>`<div class="item"><div class="mini">${card({sp:o.k},'x',false,1)}</div><div class="t"><b>${SP[o.k].name}</b><span>${SP[o.k].txt}</span></div><button class="small ${o.sold?'':'go'}" data-a="buy" data-v="${o.k}" ${o.sold||S.chips<price(o.k)?'disabled':''}>${o.sold?'Bought':'Buy '+price(o.k)}</button></div>`).join('')}
+  <div class="item"><div class="mini">${card({r:'A',s:0},'x',false,1)}</div><div class="t"><b>Extra ace</b><span>One more ace in the deck. Aces help you hit 21.</span></div><button class="small go" data-a="ace" ${S.aceSold||S.chips<acePrice()?'disabled':''}>${S.aceSold?'Bought':'Buy '+acePrice()}</button></div>
+  <div class="item"><div class="mini"><div class="card back"></div></div><div class="t"><b>Burn a card</b><span>Remove any card from your deck. Price goes up each time.</span></div><button class="small" data-a="burn" ${S.chips<S.burn||S.deck.length<=20?'disabled':''}>Burn ${S.burn}</button></div>
+  <div class="row" style="margin-top:14px"><button class="go" data-a="leave">On to table ${S.t+1}</button></div>`;
+ }else if(S.ph==='over'){
+  h=`<h2>Game over</h2><p>${S.overWhy}</p><p>You reached table <b>${S.t}</b> with a ${S.deck.length}-card deck.</p><div class="row"><button class="go" data-a="again">Play again</button></div>`;
+ }else if(S.view==='deck'){h=deckView(false)+`<div class="row" style="margin-top:14px"><button class="go" data-a="close">Back to the table</button></div>`}
+ el.hidden=!h;if(h)pn.innerHTML=h;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const v=b.dataset.v;
+ ({bet:()=>{S.bet=+v;render()},deal,hit,stand,dbl,next,ace,leave,
+  perk:()=>pick(v),deck:()=>{S.view='deck';render()},close:()=>{S.view=null;render()},
+  buy:()=>buy(v),burn:()=>{S.burning=true;render()},cancelburn:()=>{S.burning=false;render()},
+  burnc:()=>burnCard(+v),again:()=>{S=fresh();shown.clear();render()}
+ })[b.dataset.a]?.();
+});
+function start(data){
+ S=data&&data.S?data.S:fresh();
+ uid=Math.max(uid,...S.deck.map(c=>c.id),0);
+ if(S.ph==='play'||S.ph==='done'||S.ph==='dealer')[...S.p,...S.d].forEach(c=>{shown.add(c.id+'p');shown.add(c.id+'d')});
+ render();
+ if(S.ph==='dealer')setTimeout(dstep,500);
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
