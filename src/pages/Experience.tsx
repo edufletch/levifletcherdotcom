@@ -1,4 +1,3 @@
-// Kigali and Western Sierra years are inferred; Levi to confirm.
 type Role = {
   title: string;
   place: string;
