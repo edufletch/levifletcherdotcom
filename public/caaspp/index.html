@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAASPP explorer</title>
+<meta name="claude:search" content="An interactive explorer for California CAASPP test results in English language arts and math. Search for a school, district or county to see its trend over the years against the county and state, compare student groups and their gaps, line up several schools side by side, and place every school on a statewide scatter. Built with D3, with line charts, dot plots and achievement level bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#07130d);--plane:light-dark(#f6f8f7,#0c1a13);--ink:light-dark(#0b0b10,#eef2ef);--ink2:light-dark(#5d6460,#9aa7a0);
+  --rule:light-dark(#e3e7e5,#21302a);--axis:light-dark(#c2c7c4,#3b4a43);--grid:light-dark(#eceeed,#1a2821);
+  --green:#00a862;--mist:light-dark(#eafaf2,#0e2a1d);--greenInk:light-dark(#006b3f,#5fd59b);
+  --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);
+  --ref:light-dark(#8a8f8c,#7c8681);
+  --ex:light-dark(#1757ac,#519ced);--met:light-dark(#84b9f3,#2370cd);--near:light-dark(#f4a3a3,#a33a3b);--not:light-dark(#c93a3b,#eb6263);
+  --warn:light-dark(#8a5a00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0 10px}
+header.top .brand{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px}
+header.top .brand b{color:var(--greenInk)}
+.demo{background:light-dark(#fff4d6,#3a2c05);color:var(--warn);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:500}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+nav.tabs a{padding:10px 14px;color:var(--ink2);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--green)}
+nav.tabs a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:14px 0}
+.controls label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:4px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--axis);border-radius:8px;padding:9px 10px;min-height:44px}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;background:transparent;color:var(--ink2);border:0;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{position:relative;flex:1 1 300px;max-width:440px}
+.search input{width:100%}
+.search ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--axis);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);max-height:360px;overflow:auto}
+.search li{padding:8px 10px;border-radius:6px;cursor:pointer;line-height:1.3}
+.search li small{display:block;color:var(--ink2);font-size:13px}
+.search li[aria-selected=true],.search li:hover{background:var(--mist)}
+.hero{background:var(--mist);border-top:4px solid var(--green)}
+.hero .wrap{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 32px;align-items:end}
+.hero h1{font-size:clamp(26px,3.6vw,42px);line-height:1.08}
+.hero p.sub{margin:8px 0 0;color:var(--ink2)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{border-left:3px solid var(--green);padding:2px 0 2px 12px}
+.fig b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:500;line-height:1.1}
+.fig span{font-size:13px;color:var(--ink2)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+main{padding:20px 0 40px}
+section.view{display:none}section.view.on{display:block}
+.card{margin:0 0 30px}
+.card h2{font-size:22px;line-height:1.2}
+.card p.note{color:var(--ink2);font-size:14px;margin:4px 0 10px;max-width:70ch}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.box{height:12px;width:12px;border-radius:3px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--ref) 0 4px,transparent 4px 7px)!important}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.14);min-width:150px;z-index:10;display:none}
+.tip .h{font-weight:600;margin-bottom:4px}
+.tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .r span{color:var(--ink2)}
+.tip .r i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip .r b{font-variant-numeric:tabular-nums}
+svg text{fill:var(--ink2);font-size:12px;font-family:Inter,system-ui,sans-serif}
+svg text.lab{font-size:13px;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.mini h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--axis);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.chip i{width:12px;height:3px;border-radius:2px}
+.chip button{font:inherit;border:0;background:transparent;color:var(--ink2);min-width:32px;min-height:32px;cursor:pointer;border-radius:999px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:500}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:14px;min-height:32px}
+.scroll{overflow-x:auto}
+.pairs{margin:6px 0 4px}
+footer{border-top:1px solid var(--rule);color:var(--ink2);font-size:13px;padding:18px 0 40px}
+.empty{color:var(--ink2);padding:30px 0}
+@media(max-width:600px){table{font-size:13px}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>CAASPP</b> explorer</div>
+    <div class="demo" id="demo" hidden>Demo data: every school and score here is invented</div>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <a href="#trend">Over time</a><a href="#groups">Student groups</a><a href="#compare">Compare</a><a href="#schools">Every school</a>
+  </nav>
+  <div class="controls">
+    <div class="search" id="searchBox">
+      <label for="q">School, district or county</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Loading…" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list">
+      <ul id="qlist" role="listbox" hidden></ul>
+    </div>
+    <label>Test<div class="seg" id="testSeg"><button data-t="1" aria-pressed="true">ELA</button><button data-t="2" aria-pressed="false">Math</button></div></label>
+    <label id="groupWrap">Student group<select id="group"></select></label>
+    <label id="yearWrap">Year<select id="year"></select></label>
+  </div>
+</div>
+<div class="hero"><div class="wrap">
+  <div><h1 id="headline">Loading the results…</h1><p class="sub" id="subline"></p></div>
+  <div class="figs" id="figs"></div>
+</div></div>
+<div class="wrap"><main>
+  <section class="view" id="v-trend">
+    <div class="card">
+      <h2>Percent meeting or exceeding the standard</h2>
+      <p class="note" id="trendNote"></p>
+      <div class="legend" id="trendLegend"></div>
+      <div class="chart" id="trendChart"><svg></svg><div class="tip"></div></div>
+      <details><summary>Show the numbers</summary><div class="scroll" id="trendTable"></div></details>
+    </div>
+    <div class="card">
+      <h2>Achievement levels each year</h2>
+      <p class="note">Bars to the right of the center line met or exceeded the standard. Bars to the left nearly met or did not meet it.</p>
+      <div class="legend"><span><i class="box" style="background:var(--not)"></i>Not met</span><span><i class="box" style="background:var(--near)"></i>Nearly met</span><span><i class="box" style="background:var(--met)"></i>Met</span><span><i class="box" style="background:var(--ex)"></i>Exceeded</span></div>
+      <div class="chart" id="levelChart"><svg></svg><div class="tip"></div></div>
+    </div>
+    <div class="card">
+      <h2>By grade, all students</h2>
+      <p class="note">Each grade level over time, with the state's same grade as a dashed line.</p>
+      <div class="grid2" id="gradeGrid"></div>
+    </div>
+  </section>
+  <section class="view" id="v-groups">
+    <div class="card">
+      <h2 id="groupsTitle">Student groups</h2>
+      <p class="note">Each dot is a student group's percent meeting or exceeding the standard. The gray ring is the same group statewide. Groups with fewer than 11 students tested aren't reported.</p>
+      <div class="legend"><span><i class="box" style="background:var(--s1);border-radius:50%"></i><span id="gLegendName">This school</span></span><span><i class="box" style="border:2px solid var(--ref);border-radius:50%"></i>Same group statewide</span></div>
+      <div class="chart" id="dotChart"><svg></svg><div class="tip"></div></div>
+    </div>
+    <div class="card">
+      <h2>Gaps over time</h2>
+      <p class="note">Two groups side by side across the years. The shaded space between them is the gap.</p>
+      <div class="seg pairs" id="pairSeg"></div>
+      <div class="legend" id="gapLegend"></div>
+      <div class="chart" id="gapChart"><svg></svg><div class="tip"></div></div>
+    </div>
+  </section>
+  <section class="view" id="v-compare">
+    <div class="card">
+      <h2>Side by side</h2>
+      <p class="note">Search above to add a school, district or county, up to five. The dashed line is the state.</p>
+      <div class="chips" id="chips"></div>
+      <div class="chart" id="cmpChart"><svg></svg><div class="tip"></div></div>
+      <div class="scroll" id="cmpTable" style="margin-top:14px"></div>
+    </div>
+  </section>
+  <section class="view" id="v-schools">
+    <div class="card">
+      <h2 id="scatterTitle">Every school, by share of low-income students</h2>
+      <p class="note">Each dot is a school. Schools above the line scored higher than other schools with a similar share of economically disadvantaged students tested. Click a dot to open that school.</p>
+      <div class="legend"><span><i class="box" style="background:var(--s1);border-radius:50%"></i><span id="sLegendName">Selected</span></span><span><i class="box" style="background:var(--s2);border-radius:50%"></i>Compared</span><span><i class="box" style="background:var(--ref);border-radius:50%;opacity:.5"></i>Other schools</span><label style="flex-direction:row;align-items:center;gap:6px;display:inline-flex;font-size:14px"><input type="checkbox" id="onlyCounty" style="width:20px;height:20px"> Only this county</label></div>
+      <div class="chart" id="scatter"><svg></svg><div class="tip"></div></div>
+    </div>
+  </section>
+</main></div>
+<div class="wrap"><footer id="foot">
+  Source: California Department of Education CAASPP Smarter Balanced research files. Percent meeting or exceeding the standard, students with scores. No statewide testing in spring 2020. In 2021 many districts gave local tests instead, so 2021 counts are smaller and less comparable. Groups with fewer than 11 students tested are not reported.
+</footer></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
